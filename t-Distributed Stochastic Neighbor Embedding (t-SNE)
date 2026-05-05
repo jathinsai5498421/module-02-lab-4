@@ -1,0 +1,40 @@
+Q1. Which of the two algorithms is linear and which one is non-linear?
+Answer:
+PCA is a linear algorithm, which means it tries to reduce dimensions using straight-line relationships in the data. It looks for directions (principal components) where the data varies the most.
+On the other hand, t-SNE is a non-linear algorithm. It doesn’t assume the data follows straight-line patterns. Instead, it focuses on preserving relationships between nearby points, even if the data is complex or curved.
+
+Q2. How does the non-linearity in t-SNE help in capturing certain datasets?
+Answer:
+In real-world data, patterns are often not straight—they can be curved, clustered, or irregular. PCA struggles with such data because it only looks at linear relationships.
+t-SNE’s non-linear nature helps it capture these complex patterns by focusing on local similarities. It groups similar data points together, making clusters clearly visible.
+
+Q3. Does t-SNE preserve global distances like PCA, or does it focus on local neighbourhood?
+Answer:
+PCA mainly preserves the global structure of the data. This means if two points are far apart in high dimensions, they will remain far apart even after dimensionality reduction.
+t-SNE behaves differently. It focuses on local neighbourhoods. It tries to keep nearby points close together but does not guarantee that far-away points will remain far.
+This is why t-SNE creates clear clusters, but distances between clusters may not be meaningful.
+
+Q4. Which one is computationally more expensive?
+Answer:
+t-SNE is much more computationally expensive compared to PCA.
+PCA uses matrix operations, which are relatively fast and efficient.
+t-SNE calculates similarities between many pairs of points and runs multiple iterations to adjust positions.
+
+ Q5. How does the computational complexity and runtime of t-SNE scale?
+Answer:
+The runtime of t-SNE increases significantly as the dataset size grows.
+Basic t-SNE has O(N²) complexity, meaning it becomes very slow for large datasets.
+Also:
+More data points → more comparisons → slower
+Higher dimensions → more calculations → slower
+
+Q6. What are some limitations or pitfalls of t-SNE? (at least 3)
+Answer:
+1. Does not preserve global structure
+t-SNE focuses only on nearby points. Distances between clusters may not reflect true relationships.
+2. Computationally expensive
+It takes a lot of time and resources, especially for large datasets.
+3. Sensitive to parameters
+t-SNE depends on parameters like perplexity and learning rate. Small changes can produce very different results.
+4. Not consistent (random results)
+Each run can give slightly different outputs due to random initialization.
